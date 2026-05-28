@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sadi — Masterlist</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Lora:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0907;
+    --surface: #111009;
+    --paper: #f7f2e8;
+    --ink: #1c1510;
+    --gold: #c9a96e;
+    --gold-dim: #8a6e42;
+    --gold-faint: rgba(201,169,110,0.08);
+    --cream: #f0e6cc;
+    --muted: rgba(201,169,110,0.35);
+    --border: rgba(201,169,110,0.12);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(ellipse 70% 50% at 10% 20%, rgba(80,50,15,0.15) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 90% 80%, rgba(50,30,8,0.1) 0%, transparent 60%);
+    min-height: 100vh;
+    font-family: 'Lora', Georgia, serif;
+    color: var(--cream);
+    padding-bottom: 8rem;
+  }
+
+  .site-header {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 4rem 2rem;
+    position: relative;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .site-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg, transparent, transparent 39px,
+      rgba(180,150,90,0.03) 39px, rgba(180,150,90,0.03) 40px
+    );
+    pointer-events: none;
+  }
+
+  .header-ornament {
+    color: var(--gold-dim);
+    font-size: 1.2rem;
+    letter-spacing: 0.8em;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 1.2s ease 0.2s forwards;
+  }
+
+  .author-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 10vw, 7rem);
+    font-weight: 400;
+    color: var(--cream);
+    letter-spacing: 0.05em;
+    line-height: 1;
+    opacity: 0;
+    animation: fadeUp 1.2s ease 0.4s forwards;
+  }
+
+  .author-name em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .header-rule {
+    width: 1px;
+    height: 60px;
+    background: linear-gradient(to bottom, transparent, var(--gold-dim), transparent);
+    margin: 2.5rem auto;
+    opacity: 0;
+    animation: fadeUp 1.2s ease 0.7s forwards;
+  }
+
+  .header-tagline {
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--muted);
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeUp 1.2s ease 0.9s forwards;
+  }
+
+  .header-bio {
+    margin-top: 2.5rem;
+    max-width: 460px;
+    font-size: 0.95rem;
+    line-height: 1.9;
+    color: rgba(240,230,204,0.45);
+    font-style: italic;
+    opacity: 0;
+    animation: fadeUp 1.2s ease 1.1s forwards;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    color: rgba(201,169,110,0.2);
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeUp 1s ease 1.8s forwards, pulse 3s ease 2.8s infinite;
+  }
+
+  .works-section {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 7rem 1.5rem 0;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .section-header.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .section-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    white-space: nowrap;
+  }
+
+  .section-line {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--gold-dim), transparent);
+    opacity: 0.3;
+  }
+
+  .work-card {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    margin-bottom: 3rem;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.9s ease, transform 0.9s ease;
+    position: relative;
+  }
+
+  .work-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .work-card:nth-child(2) { transition-delay: 0.15s; }
+  .work-card:nth-child(3) { transition-delay: 0.3s; }
+
+  .work-inner {
+    border: 1px solid var(--border);
+    padding: 3rem 3.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.4s ease, background 0.4s ease;
+    background: transparent;
+  }
+
+  .work-card:hover .work-inner {
+    border-color: rgba(201,169,110,0.3);
+    background: var(--gold-faint);
+  }
+
+  .work-inner::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 2px;
+    height: 0;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    transition: height 0.5s ease;
+  }
+
+  .work-card:hover .work-inner::before {
+    height: 100%;
+  }
+
+  .work-inner::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 0; height: 0;
+    border-style: solid;
+    border-width: 0 28px 28px 0;
+    border-color: transparent rgba(201,169,110,0.12) transparent transparent;
+    transition: border-color 0.4s ease;
+  }
+
+  .work-card:hover .work-inner::after {
+    border-color: transparent rgba(201,169,110,0.3) transparent transparent;
+  }
+
+  .work-meta {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .work-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.75rem;
+    color: var(--gold-dim);
+    letter-spacing: 0.2em;
+    opacity: 0.6;
+  }
+
+  .work-tag {
+    font-size: 0.62rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    border: 1px solid rgba(201,169,110,0.2);
+    padding: 0.2rem 0.7rem;
+    opacity: 0.7;
+    transition: opacity 0.3s ease, border-color 0.3s ease;
+  }
+
+  .work-card:hover .work-tag {
+    opacity: 1;
+    border-color: rgba(201,169,110,0.4);
+  }
+
+  .work-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 400;
+    color: var(--cream);
+    line-height: 1.2;
+    margin-bottom: 0.6rem;
+    transition: color 0.3s ease;
+  }
+
+  .work-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .work-card:hover .work-title {
+    color: #fff;
+  }
+
+  .work-subtitle {
+    font-style: italic;
+    font-size: 0.88rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    margin-bottom: 1.8rem;
+  }
+
+  .work-divider {
+    width: 40px;
+    height: 1px;
+    background: linear-gradient(to right, var(--gold-dim), transparent);
+    margin-bottom: 1.8rem;
+    opacity: 0.4;
+    transition: width 0.4s ease, opacity 0.4s ease;
+  }
+
+  .work-card:hover .work-divider {
+    width: 80px;
+    opacity: 0.7;
+  }
+
+  .work-summary {
+    font-size: 0.95rem;
+    line-height: 1.9;
+    color: rgba(240,230,204,0.5);
+    font-weight: 300;
+    max-width: 560px;
+    transition: color 0.3s ease;
+  }
+
+  .work-card:hover .work-summary {
+    color: rgba(240,230,204,0.7);
+  }
+
+  .work-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 2.2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .work-genre {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(201,169,110,0.3);
+  }
+
+  .work-read {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 0.88rem;
+    color: var(--gold-dim);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    transition: color 0.3s ease, gap 0.3s ease;
+  }
+
+  .work-card:hover .work-read {
+    color: var(--gold);
+    gap: 1rem;
+  }
+
+  .work-read::after {
+    content: '→';
+    font-style: normal;
+  }
+
+  .site-footer {
+    text-align: center;
+    margin-top: 7rem;
+    padding: 2rem;
+    color: rgba(201,169,110,0.18);
+    font-style: italic;
+    font-size: 0.78rem;
+    letter-spacing: 0.2em;
+    border-top: 1px solid var(--border);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.2; }
+    50%       { opacity: 0.45; }
+  }
+
+  @media (max-width: 600px) {
+    .work-inner { padding: 2rem 1.8rem; }
+    .author-name { font-size: clamp(2.8rem, 14vw, 5rem); }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-ornament">❧ ❧ ❧</div>
+  <h1 class="author-name">S<em>a</em>di</h1>
+  <div class="header-rule"></div>
+  <p class="header-tagline">masterlist</p>
+  <p class="header-bio">
+    Stories about the things we carry quietly. About ordinary mornings and the specific weight of love that has nowhere to go.
+  </p>
+  <p class="scroll-hint">scroll to read</p>
+</header>
+
+<main class="works-section">
+
+  <div class="section-header">
+    <span class="section-label">Works</span>
+    <div class="section-line"></div>
+  </div>
+
+  <a class="work-card" href="https://sadi-cmd.github.io/winter/" target="_blank">
+    <div class="work-inner">
+      <div class="work-meta">
+        <span class="work-number">01</span>
+        <span class="work-tag">Epistolary</span>
+        <span class="work-tag">Romance</span>
+      </div>
+      <h2 class="work-title">Witness</h2>
+      <p class="work-subtitle">Letters to Winter — a correspondence never sent</p>
+      <div class="work-divider"></div>
+      <p class="work-summary">
+        Ten unsent letters written to a girl named Winter. He never sends them. He keeps writing anyway — assembling her from the outside in, from the way she holds a cup to the way a room changes when she leaves it, from a careful and burning distance that asks for nothing and means everything. Until she reaches out first.
+      </p>
+      <div class="work-footer">
+        <span class="work-genre">Literary Fiction &nbsp;·&nbsp; Slow Burn &nbsp;·&nbsp; Happy Ending</span>
+        <span class="work-read">Read</span>
+      </div>
+    </div>
+  </a>
+
+  <a class="work-card" href="https://sadi-cmd.github.io/The-Yellow-Book/" target="_blank">
+    <div class="work-inner">
+      <div class="work-meta">
+        <span class="work-number">02</span>
+        <span class="work-tag">Prose Fiction</span>
+        <span class="work-tag">Angst</span>
+      </div>
+      <h2 class="work-title">The <em>Yellow Book</em></h2>
+      <p class="work-subtitle">a story about grief that hasn't happened yet</p>
+      <div class="work-divider"></div>
+      <p class="work-summary">
+        She is writing a novel about loss. About a woman who loved someone quietly and completely, who sat alone in a parking lot at eleven at night listening to a voicemail he left the night she ended everything. She writes it so carefully that she cries twice. She writes it so close to the truth that sometimes she forgets which life is the real one. Then his hand finds her shoulder.
+      </p>
+      <div class="work-footer">
+        <span class="work-genre">Literary Fiction &nbsp;·&nbsp; Heavy Angst &nbsp;·&nbsp; Plot Twist</span>
+        <span class="work-read">Read</span>
+      </div>
+    </div>
+  </a>
+
+</main>
+
+<footer class="site-footer">
+  <p>Sadi &nbsp;·&nbsp; all works</p>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.work-card, .section-header').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
